@@ -1,0 +1,36 @@
+10｜用 qiv 在終端機開圖片（順便學 apt 安裝）
+
+pi@raspberrypi:~ $ ls "$HOME/ba5077/教材/圖檔/shapes-board.png"
+/home/pi/ba5077/教材/圖檔/shapes-board.png
+pi@raspberrypi:~ $ qiv --version
+bash: qiv: command not found
+pi@raspberrypi:~ $ sudo apt update
+[sudo] password for pi: 
+Hit:1 http://archive.raspberrypi.com/debian trixie InRelease                   
+Hit:2 http://deb.debian.org/debian trixie InRelease                            
+Get:3 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Hit:4 http://deb.debian.org/debian-security trixie-security InRelease
+Fetched 47.3 kB in 5s (9,293 B/s)
+40 packages can be upgraded. Run 'apt list --upgradable' to see them.
+pi@raspberrypi:~ $ sudo apt install -y qiv
+Installing:                     
+  qiv
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 40
+  Download size: 102 kB
+  Space needed: 244 kB / 110 GB available
+
+Get:1 http://deb.debian.org/debian trixie/main arm64 qiv arm64 3.0.1-2+deb13u1 [102 kB]
+Fetched 102 kB in 0s (207 kB/s)
+Selecting previously unselected package qiv.
+(Reading database ... 122388 files and directories currently installed.)
+Preparing to unpack .../qiv_3.0.1-2+deb13u1_arm64.deb ...
+Unpacking qiv (3.0.1-2+deb13u1) ...
+Setting up qiv (3.0.1-2+deb13u1) ...
+Processing triggers for desktop-file-utils (0.28-1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for mailcap (3.74) ...
+pi@raspberrypi:~ $ qiv --version
+qiv (Quick Image Viewer) v3.0.1
+pi@raspberrypi:~ $ qiv "$HOME/ba5077/教材/圖檔/shapes-board.png"
