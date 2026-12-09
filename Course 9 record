@@ -1,0 +1,7 @@
+09｜在終端機裡改檔案：nano 與 vi
+
+
+(後續有出現錯誤 已留言)
+pi@raspberrypi:~ $ nano nano-note.txt
+pi@raspberrypi:~ $ cat nano-note.txt
+Hello from nano
