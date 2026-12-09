@@ -1,0 +1,111 @@
+05｜讓 Pi 連上網路：IP、SSH 與第一個網頁伺服器
+
+pi@raspberrypi:~ $ grep '^VERSION_CODENAME=' /etc/os-release
+VERSION_CODENAME=trixie
+pi@raspberrypi:~ $ hostname -I
+172.20.10.4 2401:e180:8923:96d2:2ecf:67ff:fe47:c68d 
+pi@raspberrypi:~ $ systemctl is-active ssh
+active
+pi@raspberrypi:~ $ ssh -l student 192.168.1.42
+ssh: connect to host 192.168.1.42 port 22: Connection timed out
+pi@raspberrypi:~ $ ssh -l student 170.20.10.4
+ssh: connect to host 170.20.10.4 port 22: Connection timed out
+pi@raspberrypi:~ $ sudo apt update
+[sudo] password for pi: 
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Hit:2 http://deb.debian.org/debian trixie-updates InRelease     
+Hit:3 http://deb.debian.org/debian-security trixie-security InRelease
+Hit:4 http://archive.raspberrypi.com/debian trixie InRelease    
+40 packages can be upgraded. Run 'apt list --upgradable' to see them.
+pi@raspberrypi:~ $ sudo apt install -y apache2 curl
+curl is already the newest version (8.14.1-2+deb13u7).
+Installing:
+  apache2
+
+Installing dependencies:
+  apache2-bin   apache2-utils  libaprutil1-dbd-sqlite3  libaprutil1t64
+  apache2-data  libapr1t64     libaprutil1-ldap
+
+Suggested packages:
+  apache2-doc  apache2-suexec-pristine  | apache2-suexec-custom  ufw
+
+Summary:
+  Upgrading: 0, Installing: 8, Removing: 0, Not Upgrading: 40
+  Download size: 2,134 kB
+  Space needed: 13.7 MB / 110 GB available
+
+Get:1 http://deb.debian.org/debian trixie/main arm64 libapr1t64 arm64 1.7.5-1 [97.1 kB]
+Get:2 http://deb.debian.org/debian trixie/main arm64 libaprutil1t64 arm64 1.6.3-3+deb13u1 [86.8 kB]
+Get:3 http://deb.debian.org/debian trixie/main arm64 libaprutil1-dbd-sqlite3 arm64 1.6.3-3+deb13u1 [14.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main arm64 libaprutil1-ldap arm64 1.6.3-3+deb13u1 [12.6 kB]
+Get:5 http://deb.debian.org/debian trixie/main arm64 apache2-bin arm64 2.4.71-1~deb13u1 [1,308 kB]
+Get:6 http://deb.debian.org/debian trixie/main arm64 apache2-data all 2.4.71-1~deb13u1 [160 kB]
+Get:7 http://deb.debian.org/debian trixie/main arm64 apache2-utils arm64 2.4.71-1~deb13u1 [222 kB]
+Get:8 http://deb.debian.org/debian trixie/main arm64 apache2 arm64 2.4.71-1~deb13u1 [233 kB]
+Fetched 2,134 kB in 1s (1,512 kB/s)
+Selecting previously unselected package libapr1t64:arm64.
+(Reading database ... 121467 files and directories currently installed.)
+Preparing to unpack .../0-libapr1t64_1.7.5-1_arm64.deb ...
+Unpacking libapr1t64:arm64 (1.7.5-1) ...
+Selecting previously unselected package libaprutil1t64:arm64.
+Preparing to unpack .../1-libaprutil1t64_1.6.3-3+deb13u1_arm64.deb ...
+Unpacking libaprutil1t64:arm64 (1.6.3-3+deb13u1) ...
+Selecting previously unselected package libaprutil1-dbd-sqlite3:arm64.
+Preparing to unpack .../2-libaprutil1-dbd-sqlite3_1.6.3-3+deb13u1_arm64.deb ...
+Unpacking libaprutil1-dbd-sqlite3:arm64 (1.6.3-3+deb13u1) ...
+Selecting previously unselected package libaprutil1-ldap:arm64.
+Preparing to unpack .../3-libaprutil1-ldap_1.6.3-3+deb13u1_arm64.deb ...
+Unpacking libaprutil1-ldap:arm64 (1.6.3-3+deb13u1) ...
+Selecting previously unselected package apache2-bin.
+Preparing to unpack .../4-apache2-bin_2.4.71-1~deb13u1_arm64.deb ...
+Unpacking apache2-bin (2.4.71-1~deb13u1) ...
+Selecting previously unselected package apache2-data.
+Preparing to unpack .../5-apache2-data_2.4.71-1~deb13u1_all.deb ...
+Unpacking apache2-data (2.4.71-1~deb13u1) ...
+Selecting previously unselected package apache2-utils.
+Preparing to unpack .../6-apache2-utils_2.4.71-1~deb13u1_arm64.deb ...
+Unpacking apache2-utils (2.4.71-1~deb13u1) ...
+Selecting previously unselected package apache2.
+Preparing to unpack .../7-apache2_2.4.71-1~deb13u1_arm64.deb ...
+Unpacking apache2 (2.4.71-1~deb13u1) ...
+Setting up libapr1t64:arm64 (1.7.5-1) ...
+Setting up apache2-data (2.4.71-1~deb13u1) ...
+Setting up libaprutil1t64:arm64 (1.6.3-3+deb13u1) ...
+Setting up libaprutil1-ldap:arm64 (1.6.3-3+deb13u1) ...
+Setting up libaprutil1-dbd-sqlite3:arm64 (1.6.3-3+deb13u1) ...
+Setting up apache2-utils (2.4.71-1~deb13u1) ...
+Setting up apache2-bin (2.4.71-1~deb13u1) ...
+Setting up apache2 (2.4.71-1~deb13u1) ...
+Enabling module mpm_event.
+Enabling module authz_core.
+Enabling module authz_host.
+Enabling module authn_core.
+Enabling module auth_basic.
+Enabling module access_compat.
+Enabling module authn_file.
+Enabling module authz_user.
+Enabling module alias.
+Enabling module dir.
+Enabling module autoindex.
+Enabling module env.
+Enabling module mime.
+Enabling module negotiation.
+Enabling module setenvif.
+Enabling module filter.
+Enabling module deflate.
+Enabling module status.
+Enabling module reqtimeout.
+Enabling conf charset.
+Enabling conf localized-error-pages.
+Enabling conf other-vhosts-access-log.
+Enabling conf security.
+Enabling conf serve-cgi-bin.
+Enabling site 000-default.
+Created symlink '/etc/systemd/system/multi-user.target.wants/apache2.service' → 
+'/usr/lib/systemd/system/apache2.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/apache-htcacheclean
+.service' → '/usr/lib/systemd/system/apache-htcacheclean.service'.
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+rpt1+deb13u5) ...
+pi@raspberrypi:~ $ curl -sS -o /dev/null -w 'HTTP %{http_code}\n' http://localhost/
+HTTP 200
