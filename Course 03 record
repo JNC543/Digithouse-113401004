@@ -1,0 +1,12 @@
+03｜網路與作業系統入門：介面狀態、名稱解析與 Linux 目錄
+
+pi@raspberrypi:~ $ ip -br link
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             DOWN           2c:cf:67:47:c6:8c <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+wlan0            UP             2c:cf:67:47:c6:8d <BROADCAST,MULTICAST,UP,LOWER_UP> 
+pi@raspberrypi:~ $ getent hosts localhost
+::1             localhost ip6-localhost ip6-loopback
+pi@raspberrypi:~ $ getent hosts localhost
+::1             localhost ip6-localhost ip6-loopback
+pi@raspberrypi:~ $ ls -d /home /tmp
+/home  /tmp
