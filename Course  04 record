@@ -1,0 +1,5 @@
+04｜動手安裝 Raspberry Pi OS：用 Imager 燒錄與第一次開機
+
+pi@raspberrypi:~ $ grep '^VERSION_CODENAME=' /etc/os-release
+VERSION_CODENAME=trixie
+pi@raspberrypi:~ $ 
