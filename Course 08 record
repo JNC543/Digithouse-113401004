@@ -1,0 +1,25 @@
+08｜終端機入門：最常用的 UNIX 指令
+
+pi@raspberrypi:~ $ mktemp -d "$HOME/ba5077-ch08-XXXXXX"
+/home/pi/ba5077-ch08-qbmXRI
+pi@raspberrypi:~ $ cd "$HOME/ba5077-ch08-a1B2c3"
+bash: cd: /home/pi/ba5077-ch08-a1B2c3: No such file or directory
+pi@raspberrypi:~ $ cd "$HOME/ba5077-ch08-a1B2c3"
+bash: cd: /home/pi/ba5077-ch08-a1B2c3: No such file or directory
+pi@raspberrypi:~ $ pwd
+/home/pi
+pi@raspberrypi:~ $ echo 'Hello AIoT' > note.txt
+pi@raspberrypi:~ $ mkdir archive
+pi@raspberrypi:~ $ mv -i note.txt archive/renamed.txt
+pi@raspberrypi:~ $ grep -n 'AIoT' archive/renamed.txt
+1:Hello AIoT
+pi@raspberrypi:~ $ tar -czf bundle.tar.gz archive
+pi@raspberrypi:~ $ tar -tzf bundle.tar.gz
+archive/
+archive/renamed.txt
+pi@raspberrypi:~ $ mkdir restored
+pi@raspberrypi:~ $ tar -xzf bundle.tar.gz -C restored
+pi@raspberrypi:~ $ cmp archive/renamed.txt restored/archive/renamed.txt
+pi@raspberrypi:~ $ ls -l archive/renamed.txt
+-rw-rw-r-- 1 pi pi 11 Dec 10 04:22 archive/renamed.txt
+pi@raspberrypi:~ $ 
